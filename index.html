@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>AquaPure | Intelligent Water Purifiers — RO, UV, UF</title>
+  <!-- Font Awesome 6 (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter + Plus Jakarta Sans for modern clean look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS Library for subtle scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      background: #f9fcfd;
+      color: #0a2a3b;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2edf2;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c9cd4;
+      border-radius: 10px;
+    }
+
+    /* Header / Nav */
+    .glass-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 5px 25px rgba(0, 40, 60, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0.8rem 2rem;
+      transition: all 0.3s ease;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      background: linear-gradient(145deg, #2a9dd6, #0e6d97);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30% 70% 70% 30% / 30% 35% 65% 70%;
+      box-shadow: 0 12px 20px -8px rgba(30, 100, 140, 0.3);
+      transition: transform 0.3s;
+    }
+    .brand-icon i {
+      font-size: 1.8rem;
+      color: white;
+    }
+    .brand-text h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0f5c7c, #1f8fc7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .brand-text p {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #1a7199;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1d4e6e;
+      font-size: 1rem;
+      transition: 0.2s;
+      position: relative;
+      padding: 0.4rem 0;
+    }
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: #2c9cd4;
+      border-radius: 5px;
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover:after, .nav-links a.active-nav:after {
+      width: 100%;
+    }
+    .nav-links a.active-nav {
+      color: #1f8fc7;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #0f5c7c;
+      cursor: pointer;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: white;
+      padding: 1.2rem;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.05);
+    }
+    .mobile-menu a {
+      padding: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #0a2a3b;
+      border-bottom: 1px solid #eef3f8;
+    }
+    .mobile-menu.show {
+      display: flex;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1350px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+    }
+
+    /* Cards style */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(3px);
+      border-radius: 48px 20px 48px 20px;
+      box-shadow: 0 25px 45px -12px rgba(0, 60, 90, 0.12);
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      transition: transform 0.2s, box-shadow 0.3s;
+      border: 1px solid rgba(60, 160, 210, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      background: linear-gradient(125deg, #0a4e6e, #2291c2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-left: 6px solid #2c9cd4;
+      padding-left: 1.5rem;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .hero-text {
+      flex: 1.2;
+    }
+    .hero-text h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .gradient-txt {
+      background: linear-gradient(145deg, #1f8fc7, #0d5577);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-badge {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .badge-item {
+      background: #e2f0f9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .cta-button {
+      background: linear-gradient(95deg, #1b7fa9, #0f6b93);
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 12px 18px -8px #0a5d8240;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cta-button:hover {
+      transform: scale(1.02);
+      background: linear-gradient(95deg, #0f6b93, #0e5c80);
+      box-shadow: 0 18px 25px -8px #0f6b93;
+    }
+    .hero-gallery {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+    .gallery-item {
+      background: white;
+      border-radius: 28px 12px 28px 12px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 12px 20px -12px rgba(0,0,0,0.1);
+    }
+    .gallery-item:hover {
+      transform: translateY(-6px);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-label {
+      padding: 0.6rem;
+      text-align: center;
+      font-weight: 600;
+      background: #f6fafd;
+      font-size: 0.8rem;
+    }
+    .wide-item {
+      grid-column: span 2;
+    }
+    .wide-item img {
+      height: 200px;
+    }
+
+    /* Products grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: #ffffff;
+      border-radius: 32px 12px 32px 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px rgba(0, 40, 60, 0.08);
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -12px #2c9cd450;
+    }
+    .product-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.02);
+    }
+    .product-info {
+      padding: 1.3rem;
+    }
+    .product-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .product-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0f6b9e;
+      margin: 0.3rem 0;
+    }
+    .product-badge {
+      background: #ddf0fa;
+      padding: 0.2rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .btn-inquire {
+      margin-top: 1.2rem;
+      width: 100%;
+      background: transparent;
+      border: 2px solid #1f8fc7;
+      color: #1f8fc7;
+      padding: 0.7rem;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+    .btn-inquire:hover {
+      background: #1f8fc7;
+      color: white;
+    }
+
+    /* Inquiry panel */
+    .inquiry-panel {
+      background: linear-gradient(125deg, #eef6fc, #ffffff);
+      border-radius: 48px 20px 48px 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 30px -12px #b7d9ed;
+    }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%;
+      padding: 1rem 1.4rem;
+      border: 1.5px solid #d4e3ec;
+      border-radius: 70px;
+      font-family: inherit;
+      background: white;
+      transition: 0.2s;
+    }
+    .form-row textarea {
+      border-radius: 28px;
+    }
+    .form-row input:focus, .form-row select:focus {
+      outline: none;
+      border-color: #2c9cd4;
+      box-shadow: 0 0 0 3px rgba(44,156,212,0.2);
+    }
+    .submit-btn {
+      background: #0f6b9e;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 1rem;
+      border-radius: 70px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .submit-btn:hover {
+      background: #0a557c;
+      transform: scale(0.98);
+    }
+
+    /* Footer */
+    .footer-modern {
+      background: #07334b;
+      border-radius: 48px 48px 0 0;
+      color: #cde4f0;
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .footer-grid {
+      max-width: 1300px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2rem;
+    }
+    .social-icons a {
+      background: #215e7e;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-right: 0.6rem;
+      transition: 0.2s;
+    }
+    .social-icons a i {
+      color: white;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: block;
+      }
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .hero-gallery {
+        grid-template-columns: 1fr;
+      }
+      .wide-item {
+        grid-column: span 1;
+      }
+      .container {
+        padding: 1rem;
+      }
+      .glass-card {
+        padding: 1.6rem;
+      }
+    }
+
+    /* Animations */
+    [data-aos] {
+      transition-timing-function: cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .fade-up {
+      animation: fadeUp 0.6s ease forwards;
+    }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="glass-header">
+  <div class="nav-container">
+    <div class="brand">
+      <div class="brand-icon"><i class="fas fa-water-droplet"></i></div>
+      <div class="brand-text">
+        <h2>AquaPure</h2>
+        <p>PURITY · INTELLIGENCE</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link active-nav" data-section="home">Home</a>
+      <a class="nav-link" data-section="products">Purifiers</a>
+      <a class="nav-link" data-section="inquiry">Get Quote</a>
+    </nav>
+    <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="mobile-link" data-section="home">Home</a>
+    <a class="mobile-link" data-section="products">Purifiers</a>
+    <a class="mobile-link" data-section="inquiry">Get Quote</a>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME SECTION -->
+  <section id="homeSection" class="glass-card" data-aos="fade-up">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>Pure intelligence for <span class="gradient-txt">every drop</span><br>RO + UV + UF advanced</h1>
+        <p style="margin: 1rem 0 0.8rem; font-size: 1.1rem;">7‑stage purification, TDS control, mineral boost. Trusted by 2M+ homes.</p>
+        <div class="hero-badge">
+          <span class="badge-item"><i class="fas fa-tachometer-alt"></i> 99.9% pure</span>
+          <span class="badge-item"><i class="fas fa-leaf"></i> Eco-friendly</span>
+          <span class="badge-item"><i class="fas fa-headset"></i> 24/7 support</span>
+        </div>
+        <button class="cta-button explore-cta" data-section="products"><i class="fas fa-hand-holding-heart"></i> Explore Purifiers</button>
+      </div>
+      <div class="hero-gallery">
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+          <img src="https://plus.unsplash.com/premium_photo-1770663623628-e35303d5ed16?w=600&auto=format" alt="modern purifier">
+          <div class="gallery-label">💧 Smart RO + UV</div>
+        </div>
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1667404142540-850e45581cef?w=600&auto=format" alt="countertop">
+          <div class="gallery-label">🌊 Stainless UV+UF</div>
+        </div>
+        <div class="gallery-item wide-item" data-aos="zoom-in" data-aos-delay="250">
+          <img src="https://plus.unsplash.com/premium_photo-1729537378649-066872523a70?w=600&auto=format" alt="under sink">
+          <div class="gallery-label">🏆 Premium Under-Counter RO</div>
+        </div>
+        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="150">
+          <img src="https://images.unsplash.com/photo-1662460149789-5268db17d7f1?w=600&auto=format" alt="gravity filter">
+          <div class="gallery-label">⚡ Non-electric Gravity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+  <section id="productsSection" class="glass-card" style="display: none;" data-aos="fade-up">
+    <h2 class="section-title"><i class="fas fa-filter"></i> Advanced Purifiers for every need</h2>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- INQUIRY SECTION -->
+  <section id="inquirySection" class="glass-card" style="display: none;" data-aos="fade-up">
+    <h2 class="section-title"><i class="fas fa-comment-dots"></i> Free water expert consultation</h2>
+    <div class="inquiry-panel">
+      <p style="margin-bottom: 1.2rem; font-weight: 500;">📋 Tell us your water source & we’ll recommend the perfect purifier.</p>
+      <form id="inquiryForm">
+        <div class="form-row" style="margin-bottom: 1rem;"><input type="text" id="fullName" placeholder="Full name *" required></div>
+        <div class="form-row" style="margin-bottom: 1rem;"><input type="tel" id="phoneNum" placeholder="Phone number *" required></div>
+        <div class="form-row" style="margin-bottom: 1rem;">
+          <select id="productSelect">
+            <option value="RO+UV+UF Copper">RO+UV+UF Copper (₹16,999)</option>
+            <option value="UV+UF Stainless Steel">UV+UF Stainless Steel (₹11,499)</option>
+            <option value="Under‑Counter RO">Under‑Counter RO (₹22,300)</option>
+            <option value="Non‑electric Gravity">Non‑electric Gravity (₹4,250)</option>
+            <option value="Alkaline RO + Copper">Alkaline RO + Copper (₹19,750)</option>
+          </select>
+        </div>
+        <div class="form-row" style="margin-bottom: 1.2rem;"><textarea rows="2" id="waterQuality" placeholder="Your water source / TDS / any issue..."></textarea></div>
+        <button type="submit" class="submit-btn"><i class="fab fa-whatsapp"></i> Send Inquiry on WhatsApp</button>
+        <div id="formFeedback" style="margin-top: 1rem; font-size: 0.85rem;"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-modern">
+  <div class="footer-grid">
+    <div><h3 style="color:white;">AquaPure</h3><p>Innovative water solutions since 2012</p><p><i class="fas fa-map-marker-alt"></i> Bengaluru, India</p><p>📞 1800-123-4567</p></div>
+    <div><h3 style="color:white;">Technologies</h3><p>RO + UV + UF</p><p>Alkaline Mineralizer</p><p>Copper Charged</p></div>
+    <div><h3 style="color:white;">Connect</h3><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+  </div>
+  <div class="footer-bottom">© 2026 AquaPure — Pure water, healthy life.</div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  (function(){
+    AOS.init({ duration: 800, once: true, offset: 20 });
+
+    // product data with fresh unsplash images (clean, relevant)
+    const productList = [
+      { id:1, name:"AquaPure RO+UV+UF", price:"₹16,999", img:"https://images.unsplash.com/photo-1656082352918-75e24cb6d06c?w=600&auto=format", desc:"7-stage purification, mineral cartridges, 9L tank.", badge:"Advanced RO" },
+      { id:2, name:"PureFlow UV+UF", price:"₹11,499", img:"https://images.unsplash.com/photo-1669211659202-722981df44f8?w=600&auto=format", desc:"Ideal for municipal water, stainless body, no electricity loss.", badge:"UV+UF" },
+      { id:3, name:"Sleek Under-Counter RO", price:"₹22,300", img:"https://images.unsplash.com/photo-1666608129935-8d01b4dbc875?w=600&auto=format", desc:"Space saving, smart faucet, 6-stage RO.", badge:"Premium" },
+      { id:4, name:"Gravity Pure (Non-electric)", price:"₹4,250", img:"https://images.unsplash.com/photo-1666608097440-30f3b3963159?w=600&auto=format", desc:"UF membrane, 15L capacity, zero electricity.", badge:"Eco" },
+      { id:5, name:"Alkaline RO + Copper", price:"₹19,750", img:"https://images.unsplash.com/photo-1660053156709-8e8bd69b1c19?w=600&auto=format", desc:"Adds essential minerals & copper benefits.", badge:"Health+" },
+      { id:6, name:"Hot+Cold RO Purifier", price:"₹27,999", img:"https://plus.unsplash.com/premium_photo-1661962539511-27704c1821cf?w=600&auto=format", desc:"Instant hot & ambient water, touch panel.", badge:"Smart" }
+    ];
+
+    const sections = {
+      home: document.getElementById('homeSection'),
+      products: document.getElementById('productsSection'),
+      inquiry: document.getElementById('inquirySection')
+    };
+    const productsContainer = document.getElementById('productsGrid');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    const hamburger = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function renderProducts() {
+      if(!productsContainer) return;
+      productsContainer.innerHTML = '';
+      productList.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.setAttribute('data-aos', 'fade-up');
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" class="product-img" loading="lazy">
+          <div class="product-info">
+            <div class="product-title">${p.name}</div>
+            <div class="product-price">${p.price}</div>
+            <div class="product-badge">${p.badge}</div>
+            <div style="margin:0.5rem 0; font-size:0.85rem; color:#2c5a72;">${p.desc}</div>
+            <button class="btn-inquire" data-prod-name="${p.name}"><i class="fas fa-droplet"></i> Request Quote</button>
+          </div>
+        `;
+        productsContainer.appendChild(card);
+      });
+      document.querySelectorAll('.btn-inquire').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const prodName = btn.getAttribute('data-prod-name');
+          showSection('inquiry');
+          const selectElem = document.getElementById('productSelect');
+          if(selectElem) {
+            for(let i=0; i<selectElem.options.length; i++) {
+              if(selectElem.options[i].value.includes(prodName.split(' ')[0]) || prodName.includes(selectElem.options[i].value.split(' ')[0])) {
+                selectElem.selectedIndex = i;
+                break;
+              }
+            }
+          }
+          document.getElementById('waterQuality')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function showSection(sectionId) {
+      Object.keys(sections).forEach(key => {
+        if(sections[key]) sections[key].style.display = 'none';
+      });
+      if(sections[sectionId]) sections[sectionId].style.display = 'block';
+      navLinks.forEach(link => {
+        link.classList.remove('active-nav');
+        if(link.getAttribute('data-section') === sectionId) link.classList.add('active-nav');
+      });
+      mobileLinks.forEach(link => {
+        if(link.getAttribute('data-section') === sectionId) link.classList.add('active-nav');
+        else link.classList.remove('active-nav');
+      });
+      if(mobileMenu) mobileMenu.classList.remove('show');
+    }
+
+    function setEventHandlers() {
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const sec = link.getAttribute('data-section');
+          if(sec) showSection(sec);
+        });
+      });
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const sec = link.getAttribute('data-section');
+          if(sec) showSection(sec);
+          if(mobileMenu) mobileMenu.classList.remove('show');
+        });
+      });
+      const exploreBtn = document.querySelector('.explore-cta');
+      if(exploreBtn) exploreBtn.addEventListener('click', () => showSection('products'));
+      const anyNavCtas = document.querySelectorAll('[data-section]');
+      anyNavCtas.forEach(el => {
+        if(el.classList && el.classList.contains('explore-btn')) {
+          el.addEventListener('click', (e) => { e.preventDefault(); showSection('products'); });
+        }
+      });
+    }
+
+    // hamburger logic
+    if(hamburger && mobileMenu) {
+      hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mobileMenu.classList.toggle('show');
+      });
+      document.addEventListener('click', (e) => {
+        if(!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) mobileMenu.classList.remove('show');
+      });
+    }
+
+    // Inquiry form handler
+    const form = document.getElementById('inquiryForm');
+    if(form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fullName')?.value.trim();
+        const phone = document.getElementById('phoneNum')?.value.trim();
+        if(!name || !phone) {
+          document.getElementById('formFeedback').innerHTML = '⚠️ Name and phone are required.';
+          return;
+        }
+        const product = document.getElementById('productSelect')?.value;
+        const msg = document.getElementById('waterQuality')?.value || 'Need expert recommendation';
+        const whatsappText = `💧 *AquaPure Inquiry*%0A👤 ${encodeURIComponent(name)}%0A📞 ${phone}%0A🔄 Product: ${encodeURIComponent(product)}%0A📝 ${encodeURIComponent(msg)}`;
+        window.open(`https://wa.me/918500352005?text=${whatsappText}`, '_blank');
+        document.getElementById('formFeedback').innerHTML = '✅ Redirecting to WhatsApp ...';
+        setTimeout(() => { document.getElementById('formFeedback').innerHTML = ''; }, 4000);
+      });
+    }
+
+    renderProducts();
+    setEventHandlers();
+    showSection('home');
+  })();
+</script>
+</body>
+</html>
